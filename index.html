@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Sayang ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 75%, #49234f, transparent 48%),
+        linear-gradient(145deg, #100b22, #211034, #10172d);
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    height: 65px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.brand {
+    font: 700 1.6rem 'Caveat', cursive;
+    color: #ff9fc5;
+}
+
+.nav-heart {
+    color: pink;
+    font-size: 25px;
+}
+
+/* HERO */
+.hero {
+    min-height: calc(100vh - 65px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+}
+
+.content {
+    width: 100%;
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: #ffc0d8;
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font: italic 600 clamp(3rem, 8vw, 6rem) 'Playfair Display', serif;
+    margin: 25px 0 15px;
+}
+
+h1 span {
+    display: block;
+    color: #ff9fc5;
+}
+
+.intro {
+    max-width: 540px;
+    margin: auto;
+    line-height: 1.8;
+    color: #e6d5e9;
+}
+
+/* ENVELOPE */
+.envelope-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 40px;
+    color: white;
+}
+
+.envelope {
+    width: min(290px, 70vw);
+    height: 175px;
+    position: relative;
+    margin: auto;
+    filter: drop-shadow(0 15px 25px #0006);
+    transition: .3s;
+}
+
+.envelope-button:hover .envelope {
+    transform: translateY(-7px);
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #f9b7ce;
+    border-radius: 8px;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #ffd5e1, #f39cbd);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-left {
+    position: absolute;
+    inset: 0;
+    background: #f7b0ca;
+    clip-path: polygon(0 0, 52% 60%, 0 100%);
+}
+
+.env-right {
+    position: absolute;
+    inset: 0;
+    background: #f9c2d5;
+    clip-path: polygon(100% 0, 48% 60%, 100% 100%);
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #ffe0e9, #f6a9c4);
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform .85s ease;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 49%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #c94f83;
+    color: white;
+    font-size: 25px;
+    transition: opacity .3s;
+}
+
+.open-label {
+    font: 700 1.4rem 'Caveat', cursive;
+    color: #ffd5e3;
+    margin-top: 20px;
+}
+
+.tap-hint {
+    font-size: 12px;
+    color: #cbb9d4;
+    margin-top: 8px;
+}
+
+/* STARS */
+.star {
+    position: absolute;
+    color: #ffb8d3;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star:nth-child(1) {
+    top: 15%;
+    left: 12%;
+}
+
+.star:nth-child(2) {
+    top: 25%;
+    right: 12%;
+}
+
+@keyframes twinkle {
+    to {
+        opacity: .2;
+        transform: scale(.7);
+    }
+}
+
+/* LETTER */
+.letter-section {
+    display: none;
+    min-height: 100vh;
+    padding: 70px 20px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.letter-section.show {
+    display: flex;
+    animation: fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-wrap {
+    width: min(700px, 100%);
+    position: relative;
+    padding: 20px;
+}
+
+.letter {
+    background: linear-gradient(145deg, #fff8f4, #ffe5ed);
+    color: #512544;
+    padding: 45px 30px;
+    border-radius: 8px;
+    box-shadow: 0 20px 55px #0006;
+    opacity: 0;
+    transform: translateY(40px) scale(.92);
+    transition: 1s ease;
+}
+
+.letter-section.show .letter {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: .3s;
+}
+
+.letter h2 {
+    font: 700 2.7rem 'Caveat', cursive;
+    color: #9c3d6c;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.sign {
+    font: 700 1.8rem 'Caveat', cursive;
+    color: #b34e7c;
+    margin-top: 25px;
+}
+
+/* GOALS */
+.goals {
+    width: min(650px, 100%);
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px dashed #f2a9c8;
+    border-radius: 20px;
+    background: #ffffff0a;
+    text-align: left;
+}
+
+.goals h3 {
+    font: 700 1.7rem 'Caveat', cursive;
+    color: #ff9fc5;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.goals ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.goals li::before {
+    content: "♡ ";
+    color: #ff9fc5;
+}
+
+/* BUTTON */
+.love-button {
+    margin-top: 30px;
+    padding: 14px 28px;
+    border: 1px solid #ff9fc5;
+    border-radius: 50px;
+    background: #ff9fc51c;
+    color: #ffd5e5;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.love-button:hover {
+    background: #ff9fc5;
+    color: #35142d;
+    transform: translateY(-3px);
+}
+
+/* HEART ANIMATION */
+.float-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff9fc5;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    color: #b9a9c5;
+    font-size: 12px;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 560px) {
+    .hero {
+        min-height: calc(100vh - 65px);
+    }
+
+    .letter {
+        padding: 35px 22px;
+    }
+
+    .letter h2 {
+        font-size: 2.2rem;
+    }
+
+    .goals ul {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">♡ For You ♡</div>
+    <div class="nav-heart">♥</div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <span class="star">✧</span>
+    <span class="star">♡</span>
+
+    <div class="content">
+
+        <div class="eyebrow">
+            A little letter, made with love · 2027
+        </div>
+
+        <h1>
+            Happy New Year,
+            <span>Sayang!</span>
+        </h1>
+
+        <p class="intro">
+            Di tahun yang baru ini, aku cuma mau bilang...
+            terima kasih sudah menjadi bagian terindah
+            dalam hidupku. ♡
+        </p>
+
+        <!-- AMPL0P -->
+        <button class="envelope-button" id="openLetter">
+
+            <div class="envelope">
+
+                <div class="env-back"></div>
+                <div class="env-left"></div>
+                <div class="env-right"></div>
+                <div class="env-front"></div>
+
+                <div class="env-flap" id="flap"></div>
+
+                <div class="seal" id="seal">
+                    ♥
+                </div>
+
+            </div>
+
+            <div class="open-label">
+                ✉ Buka Surat Ini ♡
+            </div>
+
+            <div class="tap-hint">
+                klik amplopnya, ya sayang
+            </div>
+
+        </button>
+
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter-section" id="message">
+
+    <div class="letter-wrap">
+
+        <article class="letter">
+
+            <h2>Untuk Kamu, Sayang ♡</h2>
+
+            <p>
+                Selamat Tahun Baru 2027, sayangku! ✨
+            </p>
+
+            <p>
+                Terima kasih sudah hadir dan menjadi bagian
+                dari cerita hidupku. Terima kasih untuk setiap
+                tawa, cerita, perhatian, dan hal-hal kecil
+                yang selalu punya arti besar buat aku.
+            </p>
+
+            <p>
+                Aku tahu perjalanan kita tidak selalu mudah.
+                Ada jarak, kesibukan, rasa lelah, dan hari-hari
+                ketika kita belum bisa saling memahami dengan
+                sempurna.
+            </p>
+
+            <p>
+                Tapi aku berharap, di tahun yang baru ini
+                kita bisa terus belajar untuk saling mengerti,
+                lebih sabar, lebih terbuka, dan saling menjaga.
+            </p>
+
+            <p>
+                Aku tidak meminta hubungan kita selalu
+                sempurna. Aku hanya ingin kita tetap memilih
+                satu sama lain, saling mendukung, dan
+                menciptakan lebih banyak kenangan indah bersama.
+            </p>
+
+            <p>
+                Semoga tahun ini membawa kebahagiaan,
+                kesehatan, kesempatan baik, dan semua hal
+                yang sedang kamu perjuangkan.
+            </p>
+
+            <p class="sign">
+                Aku sayang kamu, selalu. ♡
+            </p>
+
+        </article>
+
+    </div>
+
+    <!-- HARAPAN -->
+    <div class="goals">
+
+        <h3>Our Little Wishes for 2027 ♡</h3>
+
+        <ul>
+            <li>Lebih sering punya waktu bersama</li>
+            <li>Saling mendengarkan dan memahami</li>
+            <li>Mendukung mimpi satu sama lain</li>
+            <li>Membuat lebih banyak kenangan</li>
+        </ul>
+
+    </div>
+
+    <button class="love-button" id="loveButton">
+        ♡ I Love You ♡
+    </button>
+
+</section>
+
+<footer>
+    Made with love · 31.12.2026 ♡
+</footer>
+
+<script>
+
+// ELEMENT
+const openButton = document.getElementById("openLetter");
+const flap = document.getElementById("flap");
+const seal = document.getElementById("seal");
+const message = document.getElementById("message");
+
+let opened = false;
+
+// OPEN ENVELOPE
+openButton.addEventListener("click", function() {
+
+    if (opened) return;
+
+    opened = true;
+
+    // Animasi tutup amplop terbuka
+    flap.style.transform = "rotateX(180deg)";
+
+    // Hilangkan segel hati
+    seal.style.opacity = "0";
+
+    // Ubah tulisan
+    openButton.querySelector(".open-label").textContent =
+        "Surat terbuka untukmu ♡";
+
+    // Tampilkan surat
+    setTimeout(function() {
+
+        message.classList.add("show");
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        burstHearts(16);
+
+    }, 650);
+
+});
+
+// ANIMASI HATI
+function burstHearts(count = 8) {
+
+    for (let i = 0; i < count; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "float-heart";
+
+        heart.textContent = ["♡", "♥", "✧"][
+            Math.floor(Math.random() * 3)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 18) + "px";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5200);
+
+    }
+
+}
+
+// TOMBOL LOVE
+document.getElementById("loveButton")
+.addEventListener("click", function() {
+
+    burstHearts(28);
+
+});
+
+</script>
+
+</body>
+</html>
